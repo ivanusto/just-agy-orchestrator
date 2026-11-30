@@ -406,6 +406,23 @@ class TestPrimaryModelGuard(HookBase):
         calm = eo.handle_session_start(dict(self.payload, modelName="gemini-4-neon-high"))
         self.assertNotIn("primary. In an isolated agy benchmark", json.dumps(calm))
 
+    def test_session_start_note_names_live_model_over_settings(self):
+        # agy 1.5.20 headless `--model claude-opus-5-5-high` while settings.json names Hydrogen.
+        self._settings("Gemini 4 Hydrogen (High)")
+        text = json.dumps(eo.handle_session_start(dict(self.payload, modelName="claude-opus-5-5-high")))
+        self.assertIn("Primary model is 'claude-opus-5-5-high'", text)
+        self.assertNotIn("not an allowed primary model", text)
+        text = json.dumps(eo.handle_session_start(dict(self.payload, modelName="gpt-oss-120b-medium")))
+        self.assertIn("WARNING: the session primary model is 'gpt-oss-120b-medium'", text)
+        os.environ["JUST_AGY_ALLOW_NON_PRIMARY"] = "1"
+        try:
+            text = json.dumps(eo.handle_session_start(dict(self.payload, modelName="gpt-oss-120b-medium")))
+            self.assertNotIn("not an allowed primary model", text)
+        finally:
+            os.environ.pop("JUST_AGY_ALLOW_NON_PRIMARY", None)
+        text = json.dumps(eo.handle_session_start(dict(self.payload, modelName="gemini-flash-worker-agy")))
+        self.assertNotIn("not an allowed primary model", text)
+
     def test_default_primary_is_hydrogen_high(self):
         self.assertEqual(eo.DEFAULT_PRIMARY_MODEL, "Gemini 4 Hydrogen (High)")
         self.assertIn("Gemini 4 Neon (XHigh)", eo.ALLOWED_PRIMARY_MODELS)

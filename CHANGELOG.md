@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.5 - 2026-11-30
+
+Ports the agy fix of mitosis-orchestrator 2.8.0 (verified on agy 1.5.20; the hook model logic is shared). After updating, start a new agy session.
+
+### Fixed
+- SessionStart named and judged the `settings.json` model when agy runs with `--model` (for example `agy --model claude-opus-5-5-high` while settings.json names Gemini 4 Hydrogen). It now names the live `modelName` from the payload and judges that one: a frontier model or the Orchestrator executor gets no warning, a non-frontier one is warned about (`JUST_AGY_ALLOW_NON_PRIMARY=1` silences it). The settings.json pin (`JUST_AGY_PIN_SETTINGS=1`) is unchanged.
+
+### Compatibility
+- agy 1.5.20 lists Claude Opus 5.5 and Sonnet 5.5 (low, medium, high) and `gpt-oss-120b`. Claude models were already accepted as frontier primaries; `gpt-oss-120b` is warned about. Verified with mitosis-orchestrator 2.8.0 on agy 1.5.20 with `claude-opus-5-5-high` as primary.
+
 ## 3.0.4 - 2026-11-19
 
 Ports the agy changes of mitosis-orchestrator 2.7.8 (verified on agy 1.5.12; the hook model logic is shared).

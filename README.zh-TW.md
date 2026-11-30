@@ -65,7 +65,7 @@ agy 的 `Role` 僅為標籤（例如「Add Scout」），不影響路由；關�
 
 ## 在 agy 上選擇主控
 
-hook 的模型判斷邏輯與 mitosis-orchestrator 相同，mitosis 已於 agy 1.5.12（2026-11-19）驗證。完整比較請見 mitosis README：[Choosing the primary model on agy](https://github.com/ivanusto/mitosis-orchestrator#choosing-the-primary-model-on-agy-neon-hydrogen-xhigh-and-orchestrator)。
+hook 的模型判斷邏輯與 mitosis-orchestrator 相同，mitosis 已於 agy 1.5.20（2026-11-30）驗證。agy 1.5.20 也列出 Claude Opus 5.5 與 Sonnet 5.5，兩者都視為尖端主核（`gpt-oss-120b` 會收到警告）。完整比較請見 mitosis README：[Choosing the primary model on agy](https://github.com/ivanusto/mitosis-orchestrator#choosing-the-primary-model-on-agy-neon-hydrogen-xhigh-and-orchestrator)。
 
 - 使用 API 金鑰者：Gemini 4 Hydrogen（High）；遇到困難的故障排查再改用 Gemini 4 Neon（High）。
 - Pro / Ultra 訂閱使用者：Gemini 4 Neon（High）。

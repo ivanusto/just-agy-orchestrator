@@ -65,7 +65,7 @@ The contract is `STATUS`, `FILES_CHANGED`, `VERIFICATION`, `NOTES`; up to 10 bul
 
 ## Choosing the primary on agy
 
-The hook model logic is shared with mitosis-orchestrator, which verified it on agy 1.5.12 (2026-11-19). The full comparison is in the mitosis README: [Choosing the primary model on agy](https://github.com/ivanusto/mitosis-orchestrator#choosing-the-primary-model-on-agy-neon-hydrogen-xhigh-and-orchestrator).
+The hook model logic is shared with mitosis-orchestrator, which verified it on agy 1.5.20 (2026-11-30). agy 1.5.20 also lists Claude Opus 5.5 and Sonnet 5.5, which are accepted as frontier primaries (`gpt-oss-120b` is warned about). The full comparison is in the mitosis README: [Choosing the primary model on agy](https://github.com/ivanusto/mitosis-orchestrator#choosing-the-primary-model-on-agy-neon-hydrogen-xhigh-and-orchestrator).
 
 - API-key users: Gemini 4 Hydrogen (High); switch to Gemini 4 Neon (High) for hard triage.
 - Pro/Ultra subscription users: Gemini 4 Neon (High).

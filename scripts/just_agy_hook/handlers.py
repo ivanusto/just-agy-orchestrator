@@ -78,6 +78,20 @@ def handle_session_start(payload: Dict[str, Any]) -> Dict[str, Any]:
     # SessionStart may carry the live modelName; settings.json can name another model when `--model`
     # is used, so the advisory goes by the live model when there is one.
     live = str(payload.get("modelName") or "").strip()
+    if live and status != "pinned" and live != model:
+        # The note names the model this session runs on (agy `--model`, e.g. a Claude primary), not settings.json.
+        if is_frontier_tier(live) or is_orchestrator_executor(live):
+            note = f"Primary model is '{live}' (settings.json names '{model or 'none'}')."
+        elif _env_flag("ALLOW_NON_PRIMARY"):
+            note = f"Primary model is '{live}' (non-frontier warnings silenced)."
+        else:
+            note = (
+                f"WARNING: the session primary model is '{live}', not an allowed primary model. "
+                f"Ask the user to switch to {ALLOWED_PRIMARY_TEXT} before orchestrating, "
+                "or set JUST_AGY_ALLOW_NON_PRIMARY=1 to silence this."
+            )
+        if mitosis_active():
+            note = f"{note} {COEXISTENCE_WARNING}"
     advised_model = live or (model if status in ("ok", "pinned") else "")
     advice = primary_cost_advice(advised_model) if advised_model else None
     if advice:
