@@ -113,14 +113,17 @@ class TestPrimaryModelList(unittest.TestCase):
                      "gemini-4-neon-low", "gemini-4-neon-medium", "gemini-4-neon-high", "gemini-4-neon-xhigh",
                      "gemini-4-neon", "Gemini 4 Neon (High)", "Gemini 4 Neon (XHigh)",
                      "gemini-pro-orchestrator-neon", "Orchestrator (Neon)",
-                     "gemini-pro-orchestrator-argon", "Orchestrator (Carbon)", "Orchestrator (Argon)"):
+                     "gemini-pro-orchestrator-argon", "Orchestrator (Carbon)", "Orchestrator (Argon)",
+                     "gemini-helium-medium", "gemini-helium-high", "gemini-helium-xhigh", "gemini-helium",
+                     "Gemini Helium (Medium)", "Gemini Helium (High)", "Gemini Helium (XHigh)",
+                     "Gemini Helium"):
             self.assertTrue(eo.is_argon_tier(name), name)
 
     def test_not_frontier(self):
         for name in ("Gemini 4 Argon (Low)", "gemini-4-argon-low", "Gemini 4 Carbon (Low)",
                      "gemini-4-carbon-low", "gemini-3.8-flash-high", "gemini-4-hydrogen-low",
                      "gemini-4-hydrogen-medium", "Gemini 4 Hydrogen (Low)", "Gemini 4 Hydrogen (Medium)",
-                     "Gemini 3.8 Flash (High)",
+                     "Gemini 3.8 Flash (High)", "gemini-helium-low", "Gemini Helium (Low)",
                      "GPT-OSS 120B (Medium)", "gpt-oss-120b-medium", "gpt-5", "o3", "deepseek-v4",
                      "grok-3", "gemini-3.1-pro", "gemini-ultra", "claude-3-5-haiku", "", "auto"):
             self.assertFalse(eo.is_argon_tier(name), name)
@@ -185,6 +188,13 @@ class TestPreInvocationWarnings(AgyBase):
         p = dict(self.primary(), modelName="gemini-4-hydrogen-medium")
         res = eo.handle_pre_invocation(p)
         self.assertIn("Hydrogen (High or XHigh)", res["injectSteps"][0]["ephemeralMessage"])
+
+    def test_helium_high_ok_low_warns(self):
+        p = dict(self.primary(), modelName="gemini-helium-high")
+        self.assertEqual(eo.handle_pre_invocation(p), {})
+        p = dict(self.primary(), modelName="gemini-helium-low")
+        res = eo.handle_pre_invocation(p)
+        self.assertIn("Helium (Medium, High or XHigh)", res["injectSteps"][0]["ephemeralMessage"])
 
     def test_orchestrator_executor_model(self):
         from just_agy_hook import models

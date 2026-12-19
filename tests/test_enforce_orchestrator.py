@@ -354,12 +354,14 @@ class TestPrimaryModelGuard(HookBase):
         for name in (
             "gemini-4-neon-xhigh", "Gemini 4 Neon (XHigh)", "gemini-4-hydrogen-xhigh",
             "Gemini 4 Hydrogen (Extra High)", "gemini-pro-orchestrator", "gemini-pro-orchestrator-neon",
+            "gemini-helium-xhigh", "Gemini Helium (XHigh)",
             "gemini-pro-orchestrator-argon", "Orchestrator (Neon)", "Orchestrator (Carbon)",
         ):
             with self.subTest(advised=name):
                 self.assertTrue(eo.primary_cost_advice(name), name)
         for name in (
             "gemini-4-neon-high", "gemini-4-neon-medium", "gemini-4-neon-low", "gemini-4-hydrogen-high",
+            "gemini-helium-high", "gemini-helium-medium", "Gemini Helium (High)",
             "gemini-flash-worker-agy", "gemini-3.8-flash-high", "haiku", "", None,
         ):
             with self.subTest(plain=name):

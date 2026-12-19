@@ -4,7 +4,7 @@
 
 僅支援 Antigravity（`agy`）的外掛。以尖端模型擔任主控代理，並透過具信心分數的規則引擎，將每個子代理路由至 `flash` 或 `flash_lite`；同時管制高風險工具呼叫，並強制子代理使用有界的四標頭回報格式。
 
-支援的主控模型（以 agy 1.4.6 起的提供者為準）：**Gemini 4 Argon（Medium / High）**、**Gemini 4 Carbon（Medium / High）**（agy 1.5.5 以上，僅限 ADC 登入）、**Gemini 4 Neon（Low / Medium / High / XHigh）**、**Gemini 4 Hydrogen（High / XHigh）**、**Orchestrator（Neon）** / **Orchestrator（Carbon）** / **Orchestrator（Argon）**（agy 1.5.7 以上）。預設主控為 **Gemini 4 Hydrogen（High）**、**Claude Opus 5.5**、**Claude Sonnet 5.5**。agy Orchestrator 內部已將規劃（Carbon/Argon）與執行（Hydrogen）分工，因此本外掛的派工是疊加在其上。Orchestrator (Carbon) 在規劃結束（`exit_plan_mode`）後交給內部執行者，hook 收到的 `modelName` 會變成 `gemini-flash-worker-agy`，本外掛視為 Orchestrator 的一部分，不發非尖端警告。Argon Low、Carbon Low、Hydrogen Low/Medium、Gemini 3.8 Flash 與 GPT-OSS 120B 會被警告為非尖端模型。
+支援的主控模型（以 agy 1.4.6 起的提供者為準）：**Gemini 4 Argon（Medium / High）**、**Gemini 4 Carbon（Medium / High）**（agy 1.5.5 以上，僅限 ADC 登入）、**Gemini 4 Neon（Low / Medium / High / XHigh）**、**Gemini 4 Hydrogen（High / XHigh）**、**Gemini Helium（Medium / High / XHigh）**（agy 1.6.1 以上，不接受 Low）、**Orchestrator（Neon）** / **Orchestrator（Carbon）** / **Orchestrator（Argon）**（agy 1.5.7 以上）。預設主控為 **Gemini 4 Hydrogen（High）**、**Claude Opus 5.5**、**Claude Sonnet 5.5**。agy Orchestrator 內部已將規劃（Carbon/Argon）與執行（Hydrogen）分工，因此本外掛的派工是疊加在其上。Orchestrator (Carbon) 在規劃結束（`exit_plan_mode`）後交給內部執行者，hook 收到的 `modelName` 會變成 `gemini-flash-worker-agy`，本外掛視為 Orchestrator 的一部分，不發非尖端警告。Argon Low、Carbon Low、Hydrogen Low/Medium、Gemini 3.8 Flash 與 GPT-OSS 120B 會被警告為非尖端模型。
 
 ---
 
@@ -12,7 +12,7 @@
 
 | 層級 | 模型 | 職責 |
 | :--- | :--- | :--- |
-| **主控代理** | Gemini 4 Argon 或 Carbon（Medium / High）、Gemini 4 Hydrogen（High / XHigh）、Orchestrator（Carbon / Argon）、Claude Opus 5.5、Claude Sonnet 5.5 | 架構設計、規劃、跨模組重構、安全審查與最終彙整。 |
+| **主控代理** | Gemini 4 Argon 或 Carbon（Medium / High）、Gemini 4 Hydrogen（High / XHigh）、Gemini Helium（Medium / High / XHigh，agy 1.6.1 以上）、Orchestrator（Carbon / Argon）、Claude Opus 5.5、Claude Sonnet 5.5 | 架構設計、規劃、跨模組重構、安全審查與最終彙整。 |
 | **第一層（`flash-worker`）** | `flash` | 跨檔案研究、網頁與文件查詢、撰寫與執行測試、範圍明確的修改與除錯。 |
 | **第二層（`flash-lite-scout`）** | `flash_lite` | 唯讀查詢：檔案、符號、grep/glob、git 與日誌檢查、單一檔案檢視。 |
 
@@ -72,6 +72,8 @@ hook 的模型判斷邏輯與 mitosis-orchestrator 相同，mitosis 已於 agy 1
 - 循序、單一執行緒的工作不要預設使用 XHigh 或 Orchestrator 主控。主控為這類模型時，外掛會依模型各提示一次，且不會自行更換模型。
 
 2026-11-19 於 agy harness-bench 實測（7 題 x 3 次，以 token 等價成本計，n=3）：Neon High 21/21、US$7.85；Hydrogen High 21/21、US$2.10；Neon XHigh 19/21、US$22.24；Orchestrator (Neon) 20/21、US$21.75。
+
+2026-12-19 姊妹外掛在同一組 7 題 x 3 次的 agy 1.6.1 harness 實測：Gemini Helium High 21/21、US$2.08（18.8 分鐘），Gemini 4 Hydrogen High 21/21、US$2.19（19.5 分鐘），輸出 token 約少 8%，因此預設仍維持 Hydrogen High（Helium 的快取讀取價格假設與 Hydrogen 相同）。
 
 ---
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.6 - 2026-12-19
+
+Mirrors mitosis-orchestrator 2.10.0 (verified on agy 1.6.1). After updating, start a new agy session.
+
+### Added
+- Gemini Helium primaries (`gemini-helium-medium|high|xhigh`, display names too) are frontier from Medium up. Helium Low is warned about. `Gemini Helium (High)`, `(Medium)` and `(XHigh)` are valid `JUST_AGY_PRIMARY_MODEL` pin targets. The default primary stays `Gemini 4 Hydrogen (High)`.
+
+### Not ported
+- The optional Helium worker (`AGY_MITOSIS_WORKER_MODEL` in mitosis-orchestrator) is not ported.
+
 ## 3.0.5 - 2026-11-30
 
 Ports the agy fix of mitosis-orchestrator 2.8.0 (verified on agy 1.5.20; the hook model logic is shared). After updating, start a new agy session.

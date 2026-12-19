@@ -11,19 +11,20 @@ from .common import ALLOWED_PRIMARY_MODELS, DEFAULT_PRIMARY_MODEL, _env, _env_fl
 
 SMALL_TIER_RE = re.compile(r"\b(flash|lite|mini|nano|haiku)\b", re.IGNORECASE)
 # Frontier primaries: Gemini 4 Argon or Carbon Medium/High, Gemini 4 Neon at every level,
-# Gemini 4 Hydrogen High/XHigh (agy 1.5.7+),
+# Gemini 4 Hydrogen High/XHigh (agy 1.5.7+), Gemini Helium Medium/High/XHigh (agy 1.6.1+, ids `gemini-helium-*`),
 # the agy Orchestrator (Neon/Carbon/Argon, plans with Carbon/Argon and executes with Hydrogen internally),
-# and Claude Opus/Sonnet (any version). Argon/Carbon Low, Hydrogen Low/Medium, Flash, GPT-OSS and
+# and Claude Opus/Sonnet (any version). Argon/Carbon Low, Hydrogen Low/Medium, Helium Low, Flash, GPT-OSS and
 # every other model are not frontier.
-FRONTIER_TOKENS = ("argon", "carbon", "neon", "hydrogen", "orchestrator", "claude", "opus", "sonnet")
+FRONTIER_TOKENS = ("argon", "carbon", "neon", "hydrogen", "helium", "orchestrator", "claude", "opus", "sonnet")
 ALLOWED_PRIMARY_TEXT = (
     "Gemini 4 Argon or Carbon (Medium or High), Gemini 4 Neon (any level), Gemini 4 Hydrogen (High or XHigh), "
-    "agy Orchestrator, or Claude Opus/Sonnet"
+    "Gemini Helium (Medium, High or XHigh), agy Orchestrator, or Claude Opus/Sonnet"
 )
 
 
 def is_frontier_tier(model_name: str) -> bool:
-    """True for Gemini 4 Argon/Carbon Medium/High, Gemini 4 Neon at every level, Gemini 4 Hydrogen High/XHigh, the agy Orchestrator
+    """True for Gemini 4 Argon/Carbon Medium/High, Gemini 4 Neon at every level, Gemini 4 Hydrogen High/XHigh,
+    Gemini Helium Medium/High/XHigh (no "4" in its ids), the agy Orchestrator
     and Claude Opus/Sonnet, by display name or id."""
     normalized = re.sub(r"[_\s]+", "-", (model_name or "").strip().lower())
     if not normalized or normalized in {"auto", "none", "inherit"}:
@@ -35,7 +36,7 @@ def is_frontier_tier(model_name: str) -> bool:
         return True
     if "hydrogen" in words:
         return not re.search(r"\b(low|medium)\b", words)
-    if "argon" in words or "carbon" in words:
+    if "argon" in words or "carbon" in words or "helium" in words:
         return not re.search(r"\blow\b", words)
     return any(token in words for token in ("claude", "opus", "sonnet"))
 
